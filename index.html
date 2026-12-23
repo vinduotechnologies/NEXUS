@@ -6,24 +6,119 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#090d18;--panel:#101729;--panel2:#151f34;--line:#25314a;--muted:#91a0b9;--text:#eef3ff;--accent:#8b7cff;--accent2:#4dd7c8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#252052 0,transparent 42%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif;min-height:100vh}.app{display:grid;grid-template-columns:76px 260px 1fr;min-height:100vh}.rail{background:#080c15;border-right:1px solid var(--line);padding:22px 13px;display:flex;align-items:center;gap:18px;flex-direction:column}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,var(--accent),#4b9eff);display:grid;place-items:center;font:700 21px 'Space Grotesk';box-shadow:0 8px 30px #7164ff44}.railbtn{width:44px;height:44px;border:1px solid transparent;border-radius:15px;background:#141d30;color:#aab8d0;font-size:19px;cursor:pointer}.railbtn.active{background:#28234b;color:white;border-color:#5548a0}.sidebar{background:#0d1423;border-right:1px solid var(--line);padding:25px 18px}.brand{font:700 20px 'Space Grotesk';letter-spacing:1px}.tag{color:var(--muted);font-size:12px;margin:5px 0 28px}.section{font-size:11px;color:#7786a2;letter-spacing:1.5px;font-weight:700;margin:25px 0 10px}.channel{padding:10px 12px;border-radius:10px;color:#aebbd1;margin:4px 0;cursor:pointer}.channel.active,.channel:hover{background:#202744;color:white}.channel b{color:var(--accent2);margin-right:8px}.invite{margin-top:22px;border:1px dashed #465477;border-radius:12px;padding:13px;color:#bac6db;font-size:13px}.main{display:flex;flex-direction:column;min-width:0}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.top h2{font:600 17px 'Space Grotesk';margin:0}.online{color:var(--accent2);font-size:12px}.feed{flex:1;padding:30px;max-width:980px;width:100%;margin:0 auto}.welcome{padding:23px;border:1px solid #38365d;background:linear-gradient(110deg,#201e3d,#17263b);border-radius:18px;margin-bottom:26px}.welcome h1{font:700 27px 'Space Grotesk';margin:0 0 7px}.welcome p{color:#b4bfd4;margin:0}.msg{display:flex;gap:14px;margin:23px 0}.avatar{flex:0 0 40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#7166d9,#3f9ca8);display:grid;place-items:center;font-weight:700}.msgbody{min-width:0}.meta{font-weight:700}.time{font-size:11px;color:#75839d;margin-left:9px;font-weight:400}.msg p{color:#c3cce0;line-height:1.55;margin:6px 0}.composer{border:1px solid var(--line);background:#121b2c;border-radius:15px;padding:10px;display:flex;gap:10px;margin-top:35px}.composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px;font:inherit}.send,.primary{border:0;border-radius:11px;background:linear-gradient(110deg,var(--accent),#5e9dff);color:white;padding:11px 17px;font-weight:700;cursor:pointer}.auth{position:fixed;inset:0;background:#070b14ed;display:grid;place-items:center;padding:20px;z-index:5}.authbox{width:min(420px,100%);background:#111a2b;border:1px solid #303d5b;border-radius:22px;padding:30px;box-shadow:0 30px 90px #0009}.authbox h1{font:700 30px 'Space Grotesk';margin:0}.authbox p{color:var(--muted);line-height:1.5}.field{width:100%;padding:13px 14px;border:1px solid #34415d;background:#0b1220;color:white;border-radius:11px;margin:7px 0 12px;font:inherit}.authbox button{width:100%;margin-top:8px}.switch{background:none;border:0;color:#b6adff;cursor:pointer;margin-top:14px;width:100%}.hint{font-size:12px;color:#8593ad;text-align:center;margin-top:16px}.hidden{display:none!important}.status{font-size:12px;color:#ffbd83;min-height:18px;margin-top:8px}@media(max-width:760px){.app{grid-template-columns:58px 1fr}.rail{padding:16px 7px}.sidebar{display:none}.main{grid-column:2}.top{padding:0 17px}.feed{padding:18px 14px}.welcome h1{font-size:23px}} 
+
+/* NEXUS introduction screen */
+.landing{min-height:100vh;overflow:hidden;position:relative;background:radial-gradient(ellipse at 75% 18%,#28245a 0,transparent 35%),radial-gradient(ellipse at 10% 85%,#123b49 0,transparent 34%),#080d19}
+.landing:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#0008,transparent 85%);pointer-events:none}
+.landingnav{height:86px;max-width:1180px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brandlock{display:flex;align-items:center;gap:13px;font:700 19px 'Space Grotesk';letter-spacing:1.6px}
+.brandlock .logo{width:42px;height:42px;border-radius:14px}
+.navlinks{display:flex;align-items:center;gap:28px;color:#aab7ce;font-size:13px}
+.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:white}
+.nav-cta{border:1px solid #59618b;background:#ffffff0b;color:white;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.hero{max-width:1180px;margin:auto;padding:90px 28px 75px;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9a0ff;border:1px solid #6960a955;background:#7267ff12;border-radius:99px;padding:8px 13px;font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;background:#65e1ce;border-radius:50%;box-shadow:0 0 15px #65e1ce}
+.hero h1{font:700 clamp(46px,6.6vw,78px)/1.02 'Space Grotesk';letter-spacing:-3.8px;margin:25px 0 22px;max-width:650px}
+.hero h1 span{background:linear-gradient(100deg,#a69cff,#66d9d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{font-size:17px;line-height:1.8;color:#aebbd2;max-width:540px}
+.hero-actions{display:flex;gap:13px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.hero-actions .primary{padding:15px 23px;font-size:14px;box-shadow:0 10px 35px #756bff35}
+.secondary-cta{padding:14px 19px;border:1px solid #34415d;background:#ffffff08;color:#dce4f7;border-radius:11px;font-weight:700;cursor:pointer}
+.hero-note{font-size:12px;color:#74839e;margin-top:19px}
+.preview-wrap{position:relative;min-width:0}
+.preview-glow{position:absolute;inset:8% 4%;background:linear-gradient(130deg,#756bff55,#47d7c855);filter:blur(65px);opacity:.5}
+.preview{position:relative;border:1px solid #53608077;border-radius:21px;background:#0d1525ed;padding:17px;box-shadow:0 35px 100px #0008;transform:rotate(1.3deg)}
+.preview-top{display:flex;align-items:center;gap:7px;padding:1px 3px 15px;border-bottom:1px solid #293650;color:#9eabc3;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff777d}.dot:nth-child(2){background:#ffc76d}.dot:nth-child(3){background:#65d9c6}
+.preview-content{display:grid;grid-template-columns:115px 1fr;min-height:290px}
+.preview-side{border-right:1px solid #293650;padding:18px 10px 0 2px}
+.preview-side strong{font:700 12px 'Space Grotesk';letter-spacing:1px}
+.preview-channel{font-size:10px;color:#aab8d0;padding:9px 7px;margin-top:8px;border-radius:6px}
+.preview-channel.selected{background:#29254d;color:#fff}
+.preview-chat{padding:19px 14px}
+.preview-heading{font:600 14px 'Space Grotesk';padding-bottom:14px;border-bottom:1px solid #293650}
+.preview-message{display:flex;gap:9px;margin-top:17px;align-items:flex-start}
+.preview-avatar{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:700;background:linear-gradient(135deg,#8274ff,#47b8b2);flex:none}
+.preview-message b{font-size:10px}.preview-message p{font-size:10px;color:#9facc4;line-height:1.5;margin:4px 0}
+.preview-input{margin-top:24px;padding:11px;border:1px solid #34415d;border-radius:8px;color:#71819d;font-size:10px}
+.landing-sections{max-width:1180px;margin:auto;padding:35px 28px 100px;position:relative;z-index:1}
+.section-intro{text-align:center;margin:0 auto 34px;max-width:600px}
+.section-intro small{color:#8f86ff;font-size:11px;font-weight:700;letter-spacing:1.7px}
+.section-intro h2{font:600 clamp(28px,4vw,39px) 'Space Grotesk';margin:12px 0}
+.section-intro p{color:#98a7c0;line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{border:1px solid #273550;background:linear-gradient(145deg,#131d31,#0d1423);border-radius:16px;padding:23px}
+.feature-icon{width:39px;height:39px;border-radius:12px;background:#766bff22;color:#b1aaff;display:grid;place-items:center;font-size:19px}
+.feature h3{font:600 16px 'Space Grotesk';margin:18px 0 8px}
+.feature p{font-size:13px;color:#98a7c0;line-height:1.7;margin:0}
+.landing-footer{max-width:1180px;margin:auto;padding:20px 28px 32px;border-top:1px solid #243049;color:#6f7e99;font-size:11px;display:flex;justify-content:space-between;position:relative;z-index:1}
+.back-link{display:block;background:none;border:0;color:#a69cff;cursor:pointer;margin:14px auto 0;font:inherit;font-size:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:60px;gap:42px}.hero h1{letter-spacing:-2.5px}.preview-wrap{max-width:560px;width:100%;margin:auto}.feature-grid{grid-template-columns:1fr}.navlinks a:not(.nav-cta){display:none}}
+@media(max-width:480px){.landingnav{height:72px;padding:0 18px}.hero{padding:48px 19px 55px}.hero h1{font-size:48px}.hero-copy{font-size:15px}.landing-sections{padding:25px 18px 70px}.preview-content{grid-template-columns:90px 1fr}.preview-side{padding-right:5px}.preview-chat{padding:15px 9px}.landing-footer{padding:18px;gap:12px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="landing" id="landing">
+  <nav class="landingnav">
+    <div class="brandlock"><div class="logo">N</div><span>NEXUS</span></div>
+    <div class="navlinks"><a href="#why-nexus">Warum NEXUS?</a><button class="nav-cta" id="navJoin">Jetzt entdecken ↗</button></div>
+  </nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i></i> YOUR COMMUNITY. YOUR SPACE.</div>
+      <h1>Dein Platz.<br>Deine Leute.<br><span>Dein NEXUS.</span></h1>
+      <p class="hero-copy">NEXUS bringt Menschen zusammen. Tausche Ideen aus, starte Gespräche und baue Communities mit Menschen auf, die deine Interessen teilen.</p>
+      <div class="hero-actions"><button class="primary" id="heroJoin">NEXUS entdecken <span aria-hidden="true">↗</span></button><button class="secondary-cta" id="learnMore">Mehr erfahren ↓</button></div>
+      <div class="hero-note">Ein neuer Ort für deine Gespräche und Ideen.</div>
+    </div>
+    <div class="preview-wrap" aria-label="Vorschau einer NEXUS-Community">
+      <div class="preview-glow"></div>
+      <div class="preview">
+        <div class="preview-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:8px">NEXUS · Community Preview</span></div>
+        <div class="preview-content">
+          <div class="preview-side"><strong>NEXUS HQ</strong><div class="preview-channel selected"># general</div><div class="preview-channel"># ideen</div><div class="preview-channel"># projekte</div><div class="preview-channel">◇ Direkt</div></div>
+          <div class="preview-chat">
+            <div class="preview-heading"># general</div>
+            <div class="preview-message"><div class="preview-avatar">M</div><div><b>Mira</b><p>Hey zusammen! Was habt ihr heute vor?</p></div></div>
+            <div class="preview-message"><div class="preview-avatar" style="background:linear-gradient(135deg,#d28bba,#8069d9)">L</div><div><b>Leon</b><p>Ich arbeite gerade an einer neuen Idee. Wer macht mit?</p></div></div>
+            <div class="preview-message"><div class="preview-avatar" style="background:linear-gradient(135deg,#3b9eaa,#65d9c6)">N</div><div><b>NEXUS</b><p>Gute Communities beginnen mit einem Gespräch.</p></div></div>
+            <div class="preview-input">Schreibe eine Nachricht …</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="landing-sections" id="why-nexus">
+    <div class="section-intro"><small>MEHR ALS NUR CHAT</small><h2>Ein Space für das, was dich verbindet.</h2><p>Ob spontane Unterhaltung, gemeinsame Projekte oder neue Ideen – NEXUS soll dir einen Ort geben, an dem Community entsteht.</p></div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">⌘</div><h3>Communities</h3><p>Finde Menschen mit ähnlichen Interessen und werde Teil gemeinsamer Spaces.</p></article>
+      <article class="feature"><div class="feature-icon">#</div><h3>Channels & Gespräche</h3><p>Sortiere Unterhaltungen nach Themen und behalte den Überblick.</p></article>
+      <article class="feature"><div class="feature-icon">✦</div><h3>Ideen gemeinsam entwickeln</h3><p>Teile Gedanken, starte Projekte und bringe deine Community zusammen.</p></article>
+    </div>
+  </section>
+  <footer class="landing-footer"><span>© 2026 NEXUS</span><span>YOUR COMMUNITY. YOUR SPACE.</span></footer>
+</div>
+<div class="app hidden" id="appRoot">
 <aside class="rail"><div class="logo">N</div><button class="railbtn active" title="NEXUS HQ">⌂</button><button class="railbtn" title="Communities">＋</button><div style="flex:1"></div><button class="railbtn" id="logoutIcon" title="Abmelden">↪</button></aside>
 <aside class="sidebar"><div class="brand">NEXUS</div><div class="tag">YOUR COMMUNITY. YOUR SPACE.</div><div class="section">COMMUNITY</div><div class="channel active"><b>#</b> general</div><div class="channel"><b>#</b> ideen</div><div class="channel"><b>#</b> projekte</div><div class="section">DEIN BEREICH</div><div class="channel">◇ Direktnachrichten</div><div class="invite">✦ Dein Space. Deine Leute.<br><br>Weitere Channels und Communities kommen als Nächstes.</div></aside>
 <main class="main"><header class="top"><h2># general</h2><div class="online" id="userLabel">● NEXUS</div></header><section class="feed"><div class="welcome"><h1>Willkommen bei NEXUS.</h1><p>Ein Ort für Ideen, Gespräche und Communities. Schön, dass du da bist.</p></div><div id="messages"><div class="msg"><div class="avatar">N</div><div class="msgbody"><div class="meta">NEXUS System <span class="time">Willkommen</span></div><p>Das ist der Anfang deiner Community. Melde dich an und sende die erste Nachricht.</p></div></div></div><form class="composer" id="messageForm"><input id="messageInput" maxlength="1200" placeholder="Schreibe eine Nachricht in #general …" autocomplete="off"><button class="send">Senden ↗</button></form></section></main>
 </div>
-<div class="auth" id="auth"><form class="authbox" id="authForm"><div class="logo" style="margin-bottom:20px">N</div><h1 id="authTitle">Willkommen zurück.</h1><p id="authText">Melde dich an oder erstelle deinen NEXUS-Account.</p><input class="field" id="email" type="email" placeholder="E-Mail-Adresse" required autocomplete="email"><input class="field" id="password" type="password" placeholder="Passwort (mind. 6 Zeichen)" required minlength="6" autocomplete="current-password"><button class="primary" id="authSubmit">Anmelden</button><button type="button" class="switch" id="toggleAuth">Noch kein Konto? Registrieren</button><div class="status" id="status"></div><div class="hint">NEXUS · Your Community. Your Space.</div></form></div>
+<div class="auth hidden" id="auth"><form class="authbox" id="authForm"><div class="logo" style="margin-bottom:20px">N</div><h1 id="authTitle">Willkommen zurück.</h1><p id="authText">Melde dich an oder erstelle deinen NEXUS-Account.</p><input class="field" id="email" type="email" placeholder="E-Mail-Adresse" required autocomplete="email"><input class="field" id="password" type="password" placeholder="Passwort (mind. 6 Zeichen)" required minlength="6" autocomplete="current-password"><button class="primary" id="authSubmit">Anmelden</button><button type="button" class="switch" id="toggleAuth">Noch kein Konto? Registrieren</button><div class="status" id="status"></div><div class="hint">NEXUS · Your Community. Your Space.</div><button type="button" class="back-link" id="backLanding">← Zurück zur Startseite</button></form></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyBeW2dM3_x-sp5Hs_pZGeXvTdtU3J6p2jA",authDomain:"nexus-f9bd0.firebaseapp.com",projectId:"nexus-f9bd0",storageBucket:"nexus-f9bd0.firebasestorage.app",messagingSenderId:"521227197511",appId:"1:521227197511:web:fec97d23854e474985e562",measurementId:"G-95PD2ZBTFY"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
 let registering=false,currentUser=null,unsubscribe=null;
+function openAuth(){ $("landing").classList.add("hidden"); $("auth").classList.remove("hidden"); }
+$("heroJoin").onclick=openAuth;$("navJoin").onclick=openAuth;
+$("learnMore").onclick=()=>document.getElementById("why-nexus").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+$("backLanding").onclick=()=>{$("auth").classList.add("hidden");$("landing").classList.remove("hidden")};
 const $=id=>document.getElementById(id);
 $("toggleAuth").onclick=()=>{registering=!registering;$("authTitle").textContent=registering?"Erstelle deinen Account.":"Willkommen zurück.";$("authText").textContent=registering?"Dein NEXUS-Account ist nur wenige Schritte entfernt.":"Melde dich mit deinem NEXUS-Account an.";$("authSubmit").textContent=registering?"Account erstellen":"Anmelden";$("toggleAuth").textContent=registering?"Du hast schon ein Konto? Anmelden":"Noch kein Konto? Registrieren";$("password").autocomplete=registering?"new-password":"current-password";$("status").textContent=""};
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();$("status").textContent="Einen Moment …";try{const email=$("email").value.trim(),password=$("password").value;if(registering)await auth.createUserWithEmailAndPassword(email,password);else await auth.signInWithEmailAndPassword(email,password)}catch(err){$("status").textContent=err.message}});
-auth.onAuthStateChanged(user=>{currentUser=user;$("auth").classList.toggle("hidden",!!user);$("userLabel").textContent=user?"● "+(user.email||"Online"):"● NEXUS";if(unsubscribe){unsubscribe();unsubscribe=null}if(user){unsubscribe=db.collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{const box=$("messages");box.innerHTML="";snap.forEach(doc=>{const m=doc.data(),el=document.createElement("div");el.className="msg";const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(m.email||"N").charAt(0).toUpperCase();const body=document.createElement("div");body.className="msgbody";const meta=document.createElement("div");meta.className="meta";meta.textContent=m.email||"NEXUS User";const p=document.createElement("p");p.textContent=m.text||"";body.append(meta,p);el.append(avatar,body);box.append(el)});box.scrollTop=box.scrollHeight},err=>{$("status").textContent=err.message})}});
+auth.onAuthStateChanged(user=>{currentUser=user;$("auth").classList.toggle("hidden",!!user);$("landing").classList.toggle("hidden",!!user);$("appRoot").classList.toggle("hidden",!user);$("userLabel").textContent=user?"● "+(user.email||"Online"):"● NEXUS";if(unsubscribe){unsubscribe();unsubscribe=null}if(user){unsubscribe=db.collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(snap=>{const box=$("messages");box.innerHTML="";snap.forEach(doc=>{const m=doc.data(),el=document.createElement("div");el.className="msg";const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(m.email||"N").charAt(0).toUpperCase();const body=document.createElement("div");body.className="msgbody";const meta=document.createElement("div");meta.className="meta";meta.textContent=m.email||"NEXUS User";const p=document.createElement("p");p.textContent=m.text||"";body.append(meta,p);el.append(avatar,body);box.append(el)});box.scrollTop=box.scrollHeight},err=>{$("status").textContent=err.message})}});
 async function logout(){try{await auth.signOut()}catch(e){$("status").textContent=e.message}}$("logoutIcon").onclick=logout;
-$("messageForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("messageInput").value.trim();if(!text||!currentUser)return;try{await db.collection("messages").add({senderId:currentUser.uid,email:currentUser.email||"NEXUS User",text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("messageInput").value=""}catch(err){alert("Nachricht konnte nicht gesendet werden: "+err.message)}});
+$("messageForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("messageInput").value.trim();if(!text||!currentUser)return;try{await db.collection("messages").add({senderId:currentUser.uid,email:currentUser.email||"NEXUS User",text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("messageInput").value=""}catch(err){$("status").textContent="Nachricht konnte nicht gesendet werden: "+err.message}});
 </script></body></html>
